@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b14">
+<title>Watch Video | SPORTSOFFICIAL007 PLAY</title>
+
+<style>
+:root {
+  --bg:#070b14;
+  --panel:#101827;
+  --blue:#087cff;
+  --cyan:#00baff;
+  --white:#f5f8ff;
+  --muted:#91a1b8;
+  --border:rgba(255,255,255,.09);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+
+a{color:inherit;text-decoration:none}
+
+header{
+  height:65px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  border-bottom:1px solid var(--border);
+  background:#080e19;
+}
+
+.logo{
+  font-size:18px;
+  font-weight:900;
+}
+
+.logo span{color:var(--cyan)}
+
+.back{
+  color:var(--cyan);
+  font-size:13px;
+}
+
+main{
+  max-width:1200px;
+  margin:auto;
+  padding:35px 5%;
+}
+
+.player{
+  width:100%;
+  aspect-ratio:16/9;
+  background:#000;
+  border:1px solid var(--border);
+  border-radius:13px;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.player iframe,
+.player video{
+  width:100%;
+  height:100%;
+  border:0;
+  object-fit:contain;
+}
+
+.placeholder{
+  color:var(--muted);
+  text-align:center;
+  padding:20px;
+}
+
+.details{
+  margin-top:25px;
+  background:var(--panel);
+  padding:23px;
+  border-radius:12px;
+  border:1px solid var(--border);
+}
+
+.tag{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:5px;
+  background:#07366c;
+  color:#8bcaff;
+  font-size:11px;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+
+h1{
+  font-size:clamp(22px,4vw,32px);
+  margin-bottom:12px;
+}
+
+.description{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.meta{
+  color:var(--muted);
+  font-size:12px;
+  margin-top:13px;
+}
+
+.section{
+  margin-top:35px;
+}
+
+.section h2{
+  font-size:20px;
+  margin-bottom:17px;
+}
+
+.related{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:17px;
+}
+
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:11px;
+  overflow:hidden;
+}
+
+.card img{
+  width:100%;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  display:block;
+  background:#142239;
+}
+
+.card-info{padding:13px}
+
+.card h3{
+  font-size:14px;
+  line-height:1.5;
+}
+
+.card p{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.message{
+  color:var(--muted);
+  padding:20px;
+  background:var(--panel);
+  border-radius:10px;
+}
+
+footer{
+  border-top:1px solid var(--border);
+  padding:25px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  line-height:2;
+}
+
+footer a{color:var(--cyan)}
+
+@media(max-width:650px){
+  header{padding:0 4%}
+  .logo{font-size:14px}
+  main{padding:22px 4%}
+  .related{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .details{padding:17px}
+}
+
+@media(max-width:400px){
+  .related{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a class="logo" href="index.html">
+    SPORTSOFFICIAL<span>007</span> PLAY
+  </a>
+  <a class="back" href="index.html">← Back to Home</a>
+</header>
+
+<main>
+
+<div class="player" id="player">
+  <div class="placeholder">Loading video...</div>
+</div>
+
+<section class="details">
+  <span class="tag" id="type">SPORTS VIDEO</span>
+  <h1 id="title">Loading...</h1>
+  <p class="description" id="description"></p>
+  <p class="meta" id="meta"></p>
+</section>
+
+<section class="section">
+  <h2>More Sports Videos</h2>
+  <div class="related" id="related">
+    <div class="message">Loading videos...</div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <strong>SPORTSOFFICIAL007 PLAY</strong><br>
+  Sports. Stories. Action.<br>
+  <a href="https://sports-official007-live.vercel.app/">
+    Visit SPORTSOFFICIAL007 LIVE
+  </a>
+</footer>
+
+<script>
+const DATA_URL = "./data/videos.json";
+
+const params = new URLSearchParams(location.search);
+const videoId = params.get("id");
+
+let videos = [];
+
+function safeText(value){
+  return String(value || "");
+}
+
+function youtubeId(url){
+  try{
+    const u = new URL(url);
+
+    if(u.hostname === "youtu.be"){
+      return u.pathname.split("/").filter(Boolean)[0] || "";
+    }
+
+    if(
+      u.hostname === "youtube.com" ||
+      u.hostname === "www.youtube.com" ||
+      u.hostname === "m.youtube.com"
+    ){
+      if(u.pathname === "/watch") return u.searchParams.get("v") || "";
+
+      const parts = u.pathname.split("/").filter(Boolean);
+
+      if(["embed","shorts","live"].includes(parts[0])){
+        return parts[1] || "";
+      }
+    }
+  }catch(e){}
+
+  return "";
+}
+
+function safeDirectVideo(url){
+  try{
+    const u = new URL(url);
+
+    if(u.protocol !== "https:") return "";
+
+    if(!/\.mp4$/i.test(u.pathname)) return "";
+
+    return u.href;
+  }catch(e){
+    return "";
+  }
+}
+
+function showPlayer(video){
+  const box = document.getElementById("player");
+  const url = safeText(video.url);
+  const yt = youtubeId(url);
+  const mp4 = safeDirectVideo(url);
+
+  if(yt && /^[a-zA-Z0-9_-]{11}$/.test(yt)){
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + yt;
+    iframe.title = safeText(video.title);
+    iframe.allow =
+      "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    box.replaceChildren(iframe);
+    return;
+  }
+
+  if(mp4){
+    const player = document.createElement("video");
+    player.src = mp4;
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "metadata";
+    box.replaceChildren(player);
+    return;
+  }
+
+  const message = document.createElement("div");
+  message.className = "placeholder";
+  message.textContent =
+    "Video unavailable. Please check the authorised video link.";
+  box.replaceChildren(message);
+}
+
+function showRelated(current){
+  const container = document.getElementById("related");
+
+  const related = videos
+    .filter(v => v.id !== current.id)
+    .slice(0,6);
+
+  if(!related.length){
+    container.innerHTML =
+      '<div class="message">More videos coming soon.</div>';
+    return;
+  }
+
+  container.replaceChildren();
+
+  related.forEach(v => {
+    const link = document.createElement("a");
+    link.className = "card";
+    link.href = "watch.html?id=" + encodeURIComponent(v.id);
+
+    if(v.thumbnail){
+      try{
+        const u = new URL(v.thumbnail);
+
+        if(["https:","http:"].includes(u.protocol)){
+          const img = document.createElement("img");
+          img.src = u.href;
+          img.alt = safeText(v.title);
+          img.loading = "lazy";
+          link.appendChild(img);
+        }
+      }catch(e){}
+    }
+
+    const info = document.createElement("div");
+    info.className = "card-info";
+
+    const heading = document.createElement("h3");
+    heading.textContent = safeText(v.title);
+
+    const meta = document.createElement("p");
+    meta.textContent = safeText(v.sport);
+
+    info.append(heading,meta);
+    link.appendChild(info);
+    container.appendChild(link);
+  });
+}
+
+async function loadVideo(){
+  try{
+    if(!videoId) throw new Error("No video selected");
+
+    const response = await fetch(
+      DATA_URL + "?t=" + Date.now()
+    );
+
+    if(!response.ok) throw new Error("Data unavailable");
+
+    const data = await response.json();
+    videos = Array.isArray(data.videos) ? data.videos : [];
+
+    const video = videos.find(v =>
+      String(v.id) === videoId
+    );
+
+    if(!video) throw new Error("Video not found");
+
+    document.title =
+      safeText(video.title) + " | SPORTSOFFICIAL007 PLAY";
+
+    document.getElementById("title").textContent =
+      safeText(video.title);
+
+    document.getElementById("description").textContent =
+      safeText(video.description);
+
+    document.getElementById("type").textContent =
+      safeText(video.type || "SPORTS VIDEO").toUpperCase();
+
+    document.getElementById("meta").textContent =
+      [video.sport,video.date].filter(Boolean).join(" • ");
+
+    showPlayer(video);
+    showRelated(video);
+
+  }catch(error){
+    document.getElementById("title").textContent =
+      "Video unavailable";
+
+    document.getElementById("description").textContent =
+      "This video may not have been published yet or its link may be invalid.";
+
+    document.getElementById("player").textContent =
+      "No video available.";
+  }
+}
+
+loadVideo();
+</script>
+
+</body>
+</html>
