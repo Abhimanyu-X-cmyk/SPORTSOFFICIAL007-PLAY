@@ -6,8 +6,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#050914">
 <title>SPORTSOFFICIAL007 PLAY | Admin</title>
+
 <style>
-:root {
+:root{
   --bg:#050914;
   --panel:#0c1527;
   --panel2:#101d33;
@@ -20,68 +21,143 @@
 }
 *{box-sizing:border-box}
 body{
-  margin:0;background:var(--bg);color:var(--text);
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
   font-family:Arial,Helvetica,sans-serif;
 }
 header{
-  padding:19px 5%;border-bottom:1px solid var(--border);
-  display:flex;justify-content:space-between;align-items:center;
-  gap:15px;flex-wrap:wrap;background:#080f1e;
+  padding:19px 5%;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+  background:#080f1e;
 }
-.brand{font-size:20px;font-weight:900;letter-spacing:.5px}
+.brand{
+  font-size:20px;
+  font-weight:900;
+}
 .brand span{color:var(--cyan)}
-.status{font-size:12px;color:var(--muted)}
-main{max-width:1100px;margin:auto;padding:25px 16px 60px}
+.status{
+  font-size:12px;
+  color:var(--muted);
+}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:25px 16px 60px;
+}
 h1{font-size:27px;margin:10px 0}
 .subtitle{color:var(--muted);line-height:1.5}
 .stats{
-  display:grid;grid-template-columns:repeat(3,1fr);
-  gap:12px;margin:24px 0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  margin:24px 0;
 }
 .stat,.panel{
-  background:var(--panel);border:1px solid var(--border);
-  border-radius:14px;padding:17px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:17px;
 }
-.stat strong{display:block;font-size:27px;color:var(--cyan)}
-.stat span{font-size:12px;color:var(--muted)}
+.stat strong{
+  display:block;
+  font-size:27px;
+  color:var(--cyan);
+}
+.stat span{
+  font-size:12px;
+  color:var(--muted);
+}
 .panel{margin-top:18px}
 .panel h2{font-size:18px;margin:0 0 16px}
-label{display:block;font-size:13px;color:#b9c9df;margin:13px 0 7px}
+label{
+  display:block;
+  font-size:13px;
+  color:#b9c9df;
+  margin:13px 0 7px;
+}
 input,select{
-  width:100%;padding:13px;background:#071020;
-  border:1px solid var(--border);border-radius:9px;
-  color:white;font-size:14px;outline:none;
+  width:100%;
+  padding:13px;
+  background:#071020;
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:white;
+  font-size:14px;
+  outline:none;
 }
 input:focus,select:focus{border-color:var(--blue)}
 .grid{
-  display:grid;grid-template-columns:1fr 1fr;gap:0 14px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0 14px;
 }
 button{
-  border:0;border-radius:9px;padding:12px 16px;
-  font-weight:700;cursor:pointer;font-size:13px;
+  border:0;
+  border-radius:9px;
+  padding:12px 16px;
+  font-weight:700;
+  cursor:pointer;
+  font-size:13px;
 }
+button:disabled{opacity:.55;cursor:not-allowed}
 .primary{background:var(--blue);color:white}
-.secondary{background:#172944;color:white;border:1px solid var(--border)}
+.secondary{
+  background:#172944;
+  color:white;
+  border:1px solid var(--border);
+}
 .danger{background:#421a29;color:#ff9aaa}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}
+.actions{
+  display:flex;
+  gap:9px;
+  flex-wrap:wrap;
+  margin-top:17px;
+}
 .video{
-  background:var(--panel2);border:1px solid var(--border);
-  border-radius:11px;padding:14px;margin-top:12px;
-  display:flex;justify-content:space-between;gap:15px;align-items:center;
+  background:var(--panel2);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:14px;
+  margin-top:12px;
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  align-items:center;
 }
 .video h3{font-size:15px;margin:0 0 6px}
-.video p{font-size:12px;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.video p{
+  font-size:12px;
+  color:var(--muted);
+  margin:0;
+  overflow-wrap:anywhere;
+}
 .tag{
-  display:inline-block;padding:4px 8px;border-radius:20px;
-  background:#12355c;color:#8ecbff;font-size:10px;
-  margin-bottom:7px;text-transform:uppercase;
+  display:inline-block;
+  padding:4px 8px;
+  border-radius:20px;
+  background:#12355c;
+  color:#8ecbff;
+  font-size:10px;
+  margin-bottom:7px;
+  text-transform:uppercase;
 }
 .empty{color:var(--muted);font-size:13px;padding:15px 0}
 .message{font-size:13px;margin-top:13px;line-height:1.5}
 .note{
-  background:#101e34;border:1px solid #24456b;
-  padding:12px;border-radius:9px;color:#b9d7f7;
-  font-size:12px;line-height:1.6;margin-top:15px;
+  background:#101e34;
+  border:1px solid #24456b;
+  padding:12px;
+  border-radius:9px;
+  color:#b9d7f7;
+  font-size:12px;
+  line-height:1.6;
+  margin-top:15px;
 }
 @media(max-width:600px){
   .stats{grid-template-columns:1fr 1fr}
@@ -90,6 +166,7 @@ button{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -98,21 +175,39 @@ button{
 </header>
 
 <main>
+
   <h1>Dashboard</h1>
-  <p class="subtitle">Manage the videos displayed on SPORTSOFFICIAL007 PLAY.</p>
+  <p class="subtitle">
+    Manage videos displayed on SPORTSOFFICIAL007 PLAY.
+  </p>
 
   <section class="stats">
-    <div class="stat"><strong id="totalCount">0</strong><span>Total videos</span></div>
-    <div class="stat"><strong id="liveCount">0</strong><span>Live matches</span></div>
-    <div class="stat"><strong id="highlightCount">0</strong><span>Highlights</span></div>
+    <div class="stat">
+      <strong id="totalCount">0</strong>
+      <span>Total videos</span>
+    </div>
+    <div class="stat">
+      <strong id="liveCount">0</strong>
+      <span>Live matches</span>
+    </div>
+    <div class="stat">
+      <strong id="highlightCount">0</strong>
+      <span>Highlights</span>
+    </div>
   </section>
 
   <section class="panel">
     <h2>Add a video</h2>
 
     <form id="videoForm">
+
       <label>Video title</label>
-      <input id="title" required maxlength="120" placeholder="Example: India vs New Zealand Highlights">
+      <input
+        id="title"
+        required
+        maxlength="120"
+        placeholder="Example: India vs New Zealand Highlights"
+      >
 
       <div class="grid">
         <div>
@@ -126,6 +221,7 @@ button{
             <option>Other</option>
           </select>
         </div>
+
         <div>
           <label>Video category</label>
           <select id="type">
@@ -137,42 +233,86 @@ button{
       </div>
 
       <label>Video URL</label>
-      <input id="url" type="url" required placeholder="YouTube link or authorised MP4 URL">
+      <input
+        id="url"
+        type="url"
+        required
+        placeholder="YouTube link or authorised MP4 URL"
+      >
 
-      <label>Thumbnail image URL (optional)</label>
-      <input id="thumbnail" type="url" placeholder="https://example.com/image.jpg">
+      <label>Thumbnail image URL</label>
+      <input
+        id="thumbnail"
+        type="url"
+        placeholder="https://example.com/image.jpg"
+      >
 
-      <label>Date (optional)</label>
+      <label>Date</label>
       <input id="date" type="date">
 
       <div class="actions">
-        <button class="primary" type="submit" id="addButton">Add video</button>
-        <button class="secondary" type="button" id="cancelEdit" hidden>Cancel edit</button>
+        <button class="primary" type="submit" id="addButton">
+          Add video
+        </button>
+
+        <button
+          class="secondary"
+          type="button"
+          id="cancelEdit"
+          hidden
+        >
+          Cancel edit
+        </button>
       </div>
+
     </form>
 
     <div class="note">
-      Only add videos you own or have permission to distribute. YouTube links and authorised video-hosting links are supported by our initial player.
+      Only publish videos you own or have permission to distribute.
+      YouTube links and authorised video-hosting links are supported
+      by our initial player.
     </div>
+
     <div id="formMessage" class="message"></div>
   </section>
 
   <section class="panel">
     <h2>Video library</h2>
-    <div id="videoList"><p class="empty">Loading videos...</p></div>
-    <div class="actions">
-      <button class="primary" id="publishButton">Publish changes</button>
-      <button class="secondary" id="reloadButton">Reload website data</button>
+
+    <div id="videoList">
+      <p class="empty">Loading videos...</p>
     </div>
+
+    <div class="actions">
+      <button class="primary" id="publishButton">
+        Publish changes
+      </button>
+
+      <button class="secondary" id="reloadButton">
+        Reload website data
+      </button>
+    </div>
+
     <div id="publishMessage" class="message"></div>
   </section>
 
   <section class="panel">
     <h2>Admin authentication</h2>
+
     <label>Admin password</label>
-    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter your admin password">
-    <p class="subtitle" style="font-size:12px">Your password will be sent to the secure publishing API. It is not saved in this page.</p>
+    <input
+      id="adminPassword"
+      type="password"
+      autocomplete="current-password"
+      placeholder="Enter your PLAY admin password"
+    >
+
+    <p class="subtitle" style="font-size:12px">
+      Your password is sent to the secure publishing API.
+      It is not saved in this page.
+    </p>
   </section>
+
 </main>
 
 <script>
@@ -183,14 +323,14 @@ let editingId = null;
 
 const $ = id => document.getElementById(id);
 
-function safeText(value) {
-  return String(value ?? "");
-}
-
 function render() {
   $("totalCount").textContent = videos.length;
-  $("liveCount").textContent = videos.filter(v => v.type === "live").length;
-  $("highlightCount").textContent = videos.filter(v => v.type === "highlight").length;
+
+  $("liveCount").textContent =
+    videos.filter(v => v.type === "live").length;
+
+  $("highlightCount").textContent =
+    videos.filter(v => v.type === "highlight").length;
 
   const list = $("videoList");
   list.replaceChildren();
@@ -198,7 +338,7 @@ function render() {
   if (!videos.length) {
     const p = document.createElement("p");
     p.className = "empty";
-    p.textContent = "No videos added yet. Use the form above to add your first video.";
+    p.textContent = "No videos added yet.";
     list.appendChild(p);
     return;
   }
@@ -208,15 +348,17 @@ function render() {
     item.className = "video";
 
     const info = document.createElement("div");
+
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = video.type || "video";
 
     const heading = document.createElement("h3");
-    heading.textContent = safeText(video.title);
+    heading.textContent = video.title || "Untitled";
 
     const detail = document.createElement("p");
-    detail.textContent = safeText(video.sport) + " • " + safeText(video.url);
+    detail.textContent =
+      (video.sport || "") + " • " + (video.url || "");
 
     info.append(tag, heading, detail);
 
@@ -242,17 +384,21 @@ function render() {
 function validVideoUrl(value) {
   try {
     const u = new URL(value);
+
     if (u.protocol !== "https:") return false;
 
     const host = u.hostname.toLowerCase();
+
     const youtube =
       host === "youtube.com" ||
       host.endsWith(".youtube.com") ||
       host === "youtu.be";
 
-    const mp4 = u.pathname.toLowerCase().endsWith(".mp4");
+    const mp4 =
+      u.pathname.toLowerCase().endsWith(".mp4");
 
     return youtube || mp4;
+
   } catch {
     return false;
   }
@@ -274,15 +420,18 @@ $("videoForm").addEventListener("submit", event => {
 
   if (!validVideoUrl(url)) {
     $("formMessage").textContent =
-      "Please enter a secure YouTube URL or an authorised HTTPS MP4 URL.";
+      "Enter a secure YouTube URL or authorised HTTPS MP4 URL.";
     return;
   }
 
   if (thumbnail) {
     try {
-      if (new URL(thumbnail).protocol !== "https:") throw new Error();
+      if (new URL(thumbnail).protocol !== "https:") {
+        throw new Error();
+      }
     } catch {
-      $("formMessage").textContent = "Thumbnail must be a valid HTTPS URL.";
+      $("formMessage").textContent =
+        "Thumbnail must be a valid HTTPS URL.";
       return;
     }
   }
@@ -298,14 +447,18 @@ $("videoForm").addEventListener("submit", event => {
   };
 
   if (editingId) {
-    videos = videos.map(v => v.id === editingId ? entry : v);
+    videos = videos.map(v =>
+      v.id === editingId ? entry : v
+    );
   } else {
     videos.unshift(entry);
   }
 
   resetForm();
   render();
-  $("formMessage").textContent = "Video added to your local editing list. Publish to make it public.";
+
+  $("formMessage").textContent =
+    "Saved to editing list. Publish to make it public.";
 });
 
 function editVideo(id) {
@@ -313,24 +466,32 @@ function editVideo(id) {
   if (!video) return;
 
   editingId = id;
+
   $("title").value = video.title || "";
   $("sport").value = video.sport || "Cricket";
   $("type").value = video.type || "highlight";
   $("url").value = video.url || "";
   $("thumbnail").value = video.thumbnail || "";
   $("date").value = video.date || "";
+
   $("addButton").textContent = "Save edit";
   $("cancelEdit").hidden = false;
-  $("formMessage").textContent = "Editing: " + video.title;
+
+  $("formMessage").textContent =
+    "Editing: " + video.title;
+
   window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function deleteVideo(id) {
   const video = videos.find(v => v.id === id);
-  if (!video || !confirm("Delete this video from your editing list?")) return;
+
+  if (!video || !confirm("Delete this video?")) return;
 
   videos = videos.filter(v => v.id !== id);
+
   if (editingId === id) resetForm();
+
   render();
 }
 
@@ -338,18 +499,33 @@ $("cancelEdit").addEventListener("click", resetForm);
 
 async function loadVideos() {
   $("publishMessage").textContent = "";
+
   try {
-    const response = await fetch(DATA_URL + "?t=" + Date.now(), {cache:"no-store"});
-    if (!response.ok) throw new Error("Could not load videos.json");
+    const response = await fetch(
+      DATA_URL + "?t=" + Date.now(),
+      {cache:"no-store"}
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load videos.json");
+    }
 
     const data = await response.json();
-    if (!Array.isArray(data.videos)) throw new Error("Invalid video data format");
+
+    if (!Array.isArray(data.videos)) {
+      throw new Error("Invalid video data format");
+    }
 
     videos = data.videos;
     render();
-    $("publishMessage").textContent = "Website video data loaded.";
+
+    $("publishMessage").textContent =
+      "Website video data loaded.";
+
   } catch (error) {
-    $("videoList").textContent = "Could not load website data. Check data/videos.json.";
+    $("videoList").textContent =
+      "Could not load website data. Check data/videos.json.";
+
     $("publishMessage").textContent = error.message;
   }
 }
@@ -357,20 +533,63 @@ async function loadVideos() {
 $("reloadButton").addEventListener("click", loadVideos);
 
 $("publishButton").addEventListener("click", async () => {
+
   const password = $("adminPassword").value;
+  const button = $("publishButton");
 
   if (!password) {
-    $("publishMessage").textContent = "Enter your admin password first.";
+    $("publishMessage").textContent =
+      "Enter your admin password first.";
     return;
   }
 
-  $("publishMessage").textContent =
-    "Publishing API is not installed yet. We will create it in the next step.";
+  button.disabled = true;
+  button.textContent = "Publishing...";
 
-  // Secure publishing endpoint will be connected in the next development step.
+  $("publishMessage").textContent =
+    "Sending updates securely...";
+
+  try {
+
+    const response = await fetch("/api/publish", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        adminPassword: password,
+        videos: videos
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Publishing failed."
+      );
+    }
+
+    $("publishMessage").textContent =
+      "SUCCESS: " + result.message;
+
+    $("adminPassword").value = "";
+
+  } catch (error) {
+
+    $("publishMessage").textContent =
+      "ERROR: " + error.message;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Publish changes";
+
+  }
 });
 
 loadVideos();
 </script>
+
 </body>
 </html>
